@@ -69,12 +69,8 @@ if(os.args()[1].startsWith("-")){
             }
             Options:backend = os.args()[i]
             if(!["ail", "c"].contains(Options:backend)){
-                if(Options:backend == "twail"){
-                    aspl.parser.utils.notice("The `twail` backend is deprecated and should only be used if it is actually needed.")
-                }else{
-                    print(console.red("aspl: unknown backend `" + Options:backend + "`"))
-                    exit(2)
-                }
+                print(console.red("aspl: unknown backend `" + Options:backend + "`"))
+                exit(2)
             }
         }elseif(option == "-cc"){
             i++

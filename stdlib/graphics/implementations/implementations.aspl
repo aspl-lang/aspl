@@ -1,20 +1,18 @@
-$if !twailbackend{
-    $include("implementations_early.h", "early")
-    $include("implementations.c")
-    $if windows{
-        $link("gdi32")
+$include("implementations_early.h", "early")
+$include("implementations.c")
+$if windows{
+    $link("gdi32")
+}
+$if !ssl{
+    $if linux{
+        $link("X11")
+        $link("Xcursor")
+        $link("Xi")
+        $link("GL")
+        $link("dl")
     }
-    $if !ssl{
-        $if linux{
-            $link("X11")
-            $link("Xcursor")
-            $link("Xi")
-            $link("GL")
-            $link("dl")
-        }
-        $if macos{
-            $link("framework:Cocoa")
-            $link("framework:OpenGL")
-        }
+    $if macos{
+        $link("framework:Cocoa")
+        $link("framework:OpenGL")
     }
 }

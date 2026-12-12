@@ -1,11 +1,7 @@
 import aspl.parser.utils
 import regex
 import io
-$if twail{
-	import chars
-}$else{
-	import encoding.utf8
-}
+import encoding.utf8
 import encoding.hex
 
 [public]
@@ -191,11 +187,7 @@ class Lexer{
 						}elseif(contents[1] == "u"){
 							forward(2)
 							var string hex = contents.before(4)
-							$if twail{ // TODO: Unify this
-								s += chars.int_to_char(encoding.hex.encode(hex))
-							}$else{
-								s += encoding.utf8.decode_char(encoding.hex.encode(hex))
-							}
+							s += encoding.utf8.decode_char(encoding.hex.encode(hex))
 							literalS += "\\u" + hex
 							forward(4)
 						}else{

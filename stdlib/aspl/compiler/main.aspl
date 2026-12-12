@@ -1,6 +1,5 @@
 import aspl.compiler.backend
 import aspl.compiler.backend.bytecode.ail
-import aspl.compiler.backend.bytecode.twail
 import aspl.compiler.backend.stringcode.c
 import aspl.compiler.utils
 import aspl.parser
@@ -45,10 +44,8 @@ function compile(string main) returns CompilationResult{
         aspl.parser.utils.fatal_error("Main is neither a valid file nor a valid directory: " + main)
     }
     Module:init(new Module(io.directory_name(mainDirectory), mainDirectory))
-    var Backend backend = new AILBytecodeBackend()
-    if(Options:backend == "twail"){
-        backend = new TreeWalkingAILBytecodeBackend()
-    }elseif(Options:backend == "c"){
+    var Backend backend = new AILBackend()
+    if(Options:backend == "c"){
         backend = new CBackend()
     }
     var parserResult = aspl.parser.parse()
@@ -64,9 +61,6 @@ function compile(string main) returns CompilationResult{
         }
         aspl.parser.utils.notice("Direct Android packaging is not yet supported; a " + extension + " file will be generated instead...")
         aspl.parser.utils.notice("You can use ASAPP to package the application for Android")
-        io.write_file_bytes(tempFile, result.output)
-    }elseif(Options:backend == "twail"){
-        aspl.parser.utils.notice("Direct packaging with the tree-walking AIL backend is currently not supported; an .ail file will be generated instead...")
         io.write_file_bytes(tempFile, result.output)
     }else{
         if(Options:keepTemporary || Options:backend == "c"){

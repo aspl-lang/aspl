@@ -14,7 +14,7 @@ import aspl.parser.attributes
 import aspl.parser.utils
 
 [public]
-class AILBytecodeBackend extends BytecodeBackend {
+class AILBackend extends BytecodeBackend {
 
     property int VERSION_MAJOR = 1 // BC-breaking changes (and also no FC between major versions)
     property int VERSION_MINOR = 1 // FC-breaking changes (but with BC between minor versions)

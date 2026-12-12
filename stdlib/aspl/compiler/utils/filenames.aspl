@@ -53,7 +53,7 @@ function out_temp_name(string file) returns string{
     }else{
         name = Options:outputFile + "." // the . is needed below
     }
-    if(Options:backend == "ail" || Options:backend == "twail"){
+    if(Options:backend == "ail"){
         name += "ail" // the . was already added before
     }elseif(Options:backend == "c"){
         name += "c" // the . was already added before
