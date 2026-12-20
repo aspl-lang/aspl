@@ -171,9 +171,9 @@ if(subcommand == "compile" || subcommand == "build"){
     outputFile = io.join_path([os.getwd(), outputFile])
     aspl.compiler.compile(os.args()[i])
     var exitCode = os.system(outputFile)
-    io.delete_file(outputFile)
-    $if windows{
-        if(!Options:keepTemporary){
+    if(!Options:keepTemporary){
+        io.delete_file(outputFile)
+        $if windows{
             if(io.exists_file(outputFile.replace(".exe", ".pdb"))){
                 io.delete_file(outputFile.replace(".exe", ".pdb"))
             }
