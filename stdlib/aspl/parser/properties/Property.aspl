@@ -11,7 +11,7 @@ class Property {
     [static]
     [threadlocal]
     property map<string, map<string, Property>> properties = {}
-    
+
     [readpublic]
     property Type type
     [readpublic]
@@ -44,17 +44,24 @@ class Property {
     [public]
     [static]
     method init(){
-        new InternalProperty(Type:fromString("string"), "length", new Types([Type:fromString("integer")]), [new AttributeInstance(Attribute:get("readpublic"), {}, null, [])]).register(null)
+        new InternalProperty(Type:fromString("string"), "length", new Types([Type:fromString("integer")]), [new AttributeInstance(Attribute:get("readpublic"), {}, null, [])]).register(null, null, false)
 
-        new InternalProperty(Type:fromString("list"), "length", new Types([Type:fromString("integer")]), [new AttributeInstance(Attribute:get("readpublic"), {}, null, [])]).register(null)
+        new InternalProperty(Type:fromString("list"), "length", new Types([Type:fromString("integer")]), [new AttributeInstance(Attribute:get("readpublic"), {}, null, [])]).register(null, null, false)
 
-        new InternalProperty(Type:fromString("map"), "length", new Types([Type:fromString("integer")]), [new AttributeInstance(Attribute:get("readpublic"), {}, null, [])]).register(null)
+        new InternalProperty(Type:fromString("map"), "length", new Types([Type:fromString("integer")]), [new AttributeInstance(Attribute:get("readpublic"), {}, null, [])]).register(null, null, false)
     }
 
     [public]
-    method register(Location? location){
+    method register(Parser? parser, Location? location, bool preRegister){
+        if(!preRegister && IdentifierUtils:reservedIdentifiers.contains(this.name)){
+            aspl.parser.utils.generic_error("'" + this.name + "' is a reserved identifier and cannot be used as a property name (try '" + this.name + "_')", location)
+        }
+        if(!preRegister && Type:existsByName(parser, this.name)){
+            aspl.parser.utils.generic_error("'" + this.name + "' is a type name and cannot be used as a property name (try '" + this.name + "_')", location)
+        }
         if(self:properties.containsKey(this.type.toString())){
             if(self:properties[this.type.toString()].containsKey(name)){
+                // TODO: Is it correct that this checks for `fullyInitialized` and not for `preRegister`?
                 if(self:properties[this.type.toString()][name].fullyInitialized){
                     aspl.parser.utils.generic_error("Property '" + this.type.toString() + "." + this.name + "' already defined somewhere else", location)
                 }
@@ -173,9 +180,9 @@ class Property {
             }
         }
         newProperty.types = new Types(propertyTypes)
-        newProperty.register(null)
+        newProperty.register(null, null, false)
 
         return newProperty
     }
-    
+
 }

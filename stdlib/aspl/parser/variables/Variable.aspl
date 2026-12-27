@@ -3,17 +3,11 @@ import aspl.parser.utils
 
 [public]
 class Variable {
-    
+
     [readpublic]
     property string identifier
     [readpublic]
     property Types types
-    [static]
-    property list<string> reservedWords =
-                list<string>["import", "null", "true", "false",
-                "assert", "var", "function", "method", "return", "fallback", "escape", "callback",
-                "if", "elseif", "else", "while", "repeat", "foreach", "implement", "oftype", "break",
-                "continue", "class", "enum", "new", "property", "this", "throw", "catch", "list", "map"]
 
     [public]
     method construct(string identifier, Types types) {
@@ -23,9 +17,9 @@ class Variable {
 
     [public]
     [static]
-     method register(string identifier, Types types, Location? location, Parser parser) returns Variable{
-        if(reservedWords.contains(identifier)){
-            aspl.parser.utils.generic_error("'" + identifier + "' is a reserved word and cannot be used as a variable name (try '" + identifier + "_')", location)
+     method register(string identifier, Types types, Parser? parser, Location? location) returns Variable{
+        if(IdentifierUtils:reservedIdentifiers.contains(identifier)){
+            aspl.parser.utils.generic_error("'" + identifier + "' is a reserved identifier and cannot be used as a variable name (try '" + identifier + "_')", location)
         }
         if(Type:existsByName(parser, identifier)){
             aspl.parser.utils.generic_error("'" + identifier + "' is a type name and cannot be used as a variable name (try '" + identifier + "_')", location)
