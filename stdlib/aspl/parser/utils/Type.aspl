@@ -177,7 +177,7 @@ class Type{
                             propertyTypes.add(type)
                         }
                         newProperty.types = new Types(propertyTypes)
-                        newProperty.register(null)
+                        newProperty.register(null, null, false)
                     }
                 }
                 // TODO: This does not work since generic methods & properties may have changed since this type has been handled, so it needs to be handled again: self:genericsHandled.add(newType.toString())
