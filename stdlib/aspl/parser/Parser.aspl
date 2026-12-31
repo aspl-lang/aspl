@@ -399,8 +399,8 @@ class Parser{
 							aspl.parser.utils.syntax_error("Expected class name after 'extends'", tokens.peek().location)
 						}
 						var t = tokens.peek()
-						var parent = parseTypeIdentifier(tokens).identifier
-						parents.add(Type:fromString(parent, this, t.location))
+						var parent_ = parseTypeIdentifier(tokens).identifier
+						parents.add(Type:fromString(parent_, this, t.location))
 						if(tokens.peek().type == TokenType.Comma){
 							tokens.shift()
 						}
@@ -1220,16 +1220,16 @@ class Parser{
 							aspl.parser.utils.syntax_error("Expected class name after 'extends'", tokens.peek().location)
 						}
 						var t = tokens.peek()
-						var parent = parseTypeIdentifier(tokens).identifier
-						if(Type:existsByName(this, parent)){
-							var type = Type:fromString(parent, this, t.location)
+						var parent_ = parseTypeIdentifier(tokens).identifier
+						if(Type:existsByName(this, parent_)){
+							var type = Type:fromString(parent_, this, t.location)
 							if(!Class:classes.containsKey(type.toString())){
-								aspl.parser.utils.type_error("Cannot extend the unknown class '" + parent + "'", tokens.peek().location)
+								aspl.parser.utils.type_error("Cannot extend the unknown class '" + parent_ + "'", tokens.peek().location)
 							}else{
 								parents.add(type)
 							}
 						}else{
-							aspl.parser.utils.type_error("Cannot extend the unknown class '" + parent + "'", tokens.peek().location)
+							aspl.parser.utils.type_error("Cannot extend the unknown class '" + parent_ + "'", tokens.peek().location)
 						}
 						if(tokens.peek().type == TokenType.Comma){
 							tokens.shift()

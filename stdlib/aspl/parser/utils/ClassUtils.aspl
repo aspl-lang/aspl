@@ -21,8 +21,8 @@ class ClassUtils {
     method handleParents(Parser parser, Class c){
         self:parentHandledTypes.add(c.type.toString())
         var list<Type> parents = []
-        foreach(c.parents as parent){
-            var p = Type:fromString(parent.toString(), parser)
+        foreach(c.parents as parent_){
+            var p = Type:fromString(parent_.toString(), parser)
             if(self:parentHandledTypes.contains(p.toString())){
                 parents.add(p)
                 continue
@@ -55,13 +55,13 @@ class ClassUtils {
                 }
             }
             var list<string> myParents = []
-            foreach(c.parents as parent){
-                myParents.add(parent.toString())
+            foreach(c.parents as parent_){
+                myParents.add(parent_.toString())
             }
             foreach(children as child){
-                foreach(Class:classes[child].parents as parent){
-                    if(myParents.contains(parent.toString())){
-                        aspl.parser.utils.type_error("Class " + child + " extends " + parent.toString() + " multiple times (maybe check parents of parents?)", null)
+                foreach(Class:classes[child].parents as parent_){
+                    if(myParents.contains(parent_.toString())){
+                        aspl.parser.utils.type_error("Class " + child + " extends " + parent_.toString() + " multiple times (maybe check parents of parents?)", null)
                     }
                 }
             }
@@ -72,9 +72,9 @@ class ClassUtils {
     [static]
     method getAllParentsRecursively(Class c) returns list<Type>{
         var parents = list<Type>[]
-        foreach(c.parents as parent){
-            parents.add(parent)
-            foreach(self:getAllParentsRecursively(Class:classes[parent.toString()]) as p){
+        foreach(c.parents as parent_){
+            parents.add(parent_)
+            foreach(self:getAllParentsRecursively(Class:classes[parent_.toString()]) as p){
                 parents.add(p)
             }
         }
@@ -85,8 +85,8 @@ class ClassUtils {
     [static]
     method getAllAbstractMethods(Class c) returns list<string>{
         var list<string> methods = []
-        foreach(c.parents as parent){
-            foreach(self:getAllAbstractMethods(Class:classes[parent.toString()]) as m){
+        foreach(c.parents as parent_){
+            foreach(self:getAllAbstractMethods(Class:classes[parent_.toString()]) as m){
                 if(!methods.contains(m)){
                     methods.add(m)
                 }
@@ -110,15 +110,15 @@ class ClassUtils {
 
     [public]
     [static]
-    method isParent(Class child, Class parent) returns bool{
+    method isParent(Class child, Class parent_) returns bool{
         if(child.parents == null){
             return false
         }
         foreach(child.parents as parentType){
-            if(parentType.toString() == parent.type.toString()){
+            if(parentType.toString() == parent_.type.toString()){
                 return true
             }
-            if(self:isParent(Class:classes[parentType.toString()], parent)){
+            if(self:isParent(Class:classes[parentType.toString()], parent_)){
                 return true
             }
         }

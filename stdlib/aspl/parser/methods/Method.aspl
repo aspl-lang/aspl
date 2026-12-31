@@ -116,8 +116,8 @@ class Method {
             }
         }
         if(checkParents && Class:classes.containsKey(type.toString())){
-            foreach(Class:classes[type.toString()].parents as parent){
-                if(self:exists(parent, name)){
+            foreach(Class:classes[type.toString()].parents as parent_){
+                if(self:exists(parent_, name)){
                     return true
                 }
             }
@@ -139,9 +139,9 @@ class Method {
             }
         }
         if(Class:classes.containsKey(type.toString())){
-            foreach(Class:classes[type.toString()].parents as parent){
-                if(self:exists(parent, name)){
-                    return self:get(parent, name)
+            foreach(Class:classes[type.toString()].parents as parent_){
+                if(self:exists(parent_, name)){
+                    return self:get(parent_, name)
                 }
             }
         }
@@ -163,8 +163,8 @@ class Method {
             }
         }
         if(Class:classes.containsKey(type.toString())){
-            foreach(Class:classes[type.toString()].parents as parent){
-                foreach(self:getAllFor(parent) as m){
+            foreach(Class:classes[type.toString()].parents as parent_){
+                foreach(self:getAllFor(parent_) as m){
                     if(!methods.containsKey(m.name)){
                         methods[m.name] = m
                     }

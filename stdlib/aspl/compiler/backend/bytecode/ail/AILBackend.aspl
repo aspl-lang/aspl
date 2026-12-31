@@ -582,8 +582,8 @@ class AILBackend extends BytecodeBackend {
         bytes.add(Instruction.DeclareClass)
         bytes.add(statement.c.isStatic)
         bytes.add(statement.c.type.toString(), IntType.Short).add(list<Type>(statement.c.parents).length, IntType.Short)
-        foreach(list<Type>(statement.c.parents) as parent){
-            bytes.add(parent.toString(), IntType.Short)
+        foreach(list<Type>(statement.c.parents) as parent_){
+            bytes.add(parent_.toString(), IntType.Short)
         }
         bytes.add(statement.c.isError)
         var body = new ByteList()
