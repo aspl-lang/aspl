@@ -5,9 +5,20 @@ import aspl.parser.functions
 [static]
 class IdentifierUtils {
 
+    // reservedIdentifiers is a list of ASPL keywords that cannot be used as names for variables, properties, functions, and methods
     [readpublic]
     [static]
-    property list<string> reservedIdentifiers = ["assert", "break", "callback", "catch", "class", "continue", "else", "elseif", "enum", "escape", "extends", "fallback", "false", "foreach", "function", "get", "if", "implement", "import", "list", "map", "method", "new", "null", "oftype", "parent", "property", "repeat", "return", "returns", "self", "set", "this", "throw", "true", "var", "while"]
+    property list<string> reservedIdentifiers = [
+        "assert", "break", "callback", "catch", "class",
+        "continue", "else", "elseif", "enum", "escape",
+        "extends", "fallback", "false", "foreach", "function",
+        // "get" is not included in this list, as functions and methods should be able to be named that way
+        "if", "implement", "import", "list", "map",
+        "method", "new", "null", "oftype", "parent",
+        "property", "repeat", "return", "returns", "self",
+        // "set" is not included in this list, as functions and methods should be able to be named that way
+        "this", "throw", "true", "var", "while"
+    ]
 
     [static]
     property map<string, string> aliases = {"bool" => "boolean", "int" => "integer"}
