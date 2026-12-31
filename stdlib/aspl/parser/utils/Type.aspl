@@ -156,7 +156,7 @@ class Type{
                             newMethod.returnTypes = new Types(returnTypes)
                         }
                         newMethod.parameters = parameters
-                        newMethod.register(null)
+                        newMethod.register(null, null, false)
                     }
                 }
                 foreach(Property:getAllFor(genericType) as p){

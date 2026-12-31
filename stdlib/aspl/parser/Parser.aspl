@@ -277,7 +277,7 @@ class Parser{
 					}
 					preProcessToken(tokens.next(), tokens)
 				}
-				f.register(token.location)
+				f.register(this, token.location, preRegister=true)
 			}elseif(token.value == "method"){
 				if(currentClass == null){
 					aspl.parser.utils.syntax_error("Cannot declare a method outside of a class", token.location)
@@ -330,7 +330,7 @@ class Parser{
 				}elseif(!m.isAbstract){
 					aspl.parser.utils.syntax_error("Non-abstract methods must have a body", tokens.peek().location)
 				}
-				m.register(token.location)
+				m.register(this, token.location, preRegister=true)
 			}elseif(token.value == "property"){
 				if(currentClass == null){
 					aspl.parser.utils.syntax_error("Cannot declare a property outside of a class", token.location)
@@ -701,7 +701,7 @@ class Parser{
 				Scope:pop()
 				Scope:popBundle()
 				f.code = statements
-				f.register(token.location)
+				f.register(this, token.location, preRegister=false)
 				var comments = list<Token>[]
 				foreach(f.attributes as attribute){
 					foreach(attribute.comments as comment){
@@ -764,7 +764,7 @@ class Parser{
 				Scope:pop()
 				Scope:popBundle()
 				m.code = statements
-				m.register(token.location)
+				m.register(this, token.location, preRegister=false)
 				var comments = list<Token>[]
 				foreach(m.attributes as attribute){
 					foreach(attribute.comments as comment){

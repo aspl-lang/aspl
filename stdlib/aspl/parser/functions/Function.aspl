@@ -40,16 +40,25 @@ class Function {
     [public]
     [static]
     method init(){
-        new InternalFunction("print", [new Parameter("value", new Types([Type:fromString("any")])), new Parameter("newline", new Types([Type:fromString("boolean")]), new BooleanLiteral(true, null))], new Types([]), []).register(null)
-        new InternalFunction("panic", [new Parameter("value", new Types([Type:fromString("any")]))], new Types([]), []).register(null)
-        new InternalFunction("key", [new Parameter("prompt", new Types([Type:fromString("string")]), new StringLiteral("", "", null))], new Types([Type:fromString("string")]), []).register(null)
-        new InternalFunction("input", [new Parameter("prompt", new Types([Type:fromString("string")]))], new Types([Type:fromString("string")]), []).register(null)
-        new InternalFunction("exit", [new Parameter("code", new Types([Type:fromString("integer")]))], new Types([]), []).register(null)
-        new InternalFunction("range", [new Parameter("start", new Types([Type:fromString("byte"), Type:fromString("integer"), Type:fromString("long"), Type:fromString("float"), Type:fromString("double")])), new Parameter("end", new Types([Type:fromString("byte"), Type:fromString("integer"), Type:fromString("long"), Type:fromString("float"), Type:fromString("double")]))], new Types([Type:fromString("list<byte>"), Type:fromString("list<integer>"), Type:fromString("list<long>"), Type:fromString("list<float>"), Type:fromString("list<double>")]), []).register(null)
+        new InternalFunction("print", [new Parameter("value", new Types([Type:fromString("any")])), new Parameter("newline", new Types([Type:fromString("boolean")]), new BooleanLiteral(true, null))], new Types([]), []).register(null, null, false)
+        new InternalFunction("panic", [new Parameter("value", new Types([Type:fromString("any")]))], new Types([]), []).register(null, null, false)
+        new InternalFunction("key", [new Parameter("prompt", new Types([Type:fromString("string")]), new StringLiteral("", "", null))], new Types([Type:fromString("string")]), []).register(null, null, false)
+        new InternalFunction("input", [new Parameter("prompt", new Types([Type:fromString("string")]))], new Types([Type:fromString("string")]), []).register(null, null, false)
+        new InternalFunction("exit", [new Parameter("code", new Types([Type:fromString("integer")]))], new Types([]), []).register(null, null, false)
+        new InternalFunction("range", [new Parameter("start", new Types([Type:fromString("byte"), Type:fromString("integer"), Type:fromString("long"), Type:fromString("float"), Type:fromString("double")])), new Parameter("end", new Types([Type:fromString("byte"), Type:fromString("integer"), Type:fromString("long"), Type:fromString("float"), Type:fromString("double")]))], new Types([Type:fromString("list<byte>"), Type:fromString("list<integer>"), Type:fromString("list<long>"), Type:fromString("list<float>"), Type:fromString("list<double>")]), []).register(null, null, false)
     }
 
     [public]
-    method register(Location? location){
+    method register(Parser? parser, Location? location, bool preRegister){
+        if(!preRegister && parser != null){
+            var name = this.identifier.reverse().split(".", 2)[0].reverse()
+            if(IdentifierUtils:reservedIdentifiers.contains(name)){
+                aspl.parser.utils.generic_error("'" + name + "' is a reserved identifier and cannot be used as a function name (try '" + name + "_')", location)
+            }
+            if(Type:existsByName(parser, name)){
+                aspl.parser.utils.generic_error("'" + name + "' is a type name and cannot be used as a function name (try '" + name + "_')", location)
+            }
+        }
         if(self:functions.containsKey(this.identifier)){
             if(self:functions[this.identifier].fullyInitialized){
                 aspl.parser.utils.generic_error("Function '" + this.identifier + "' already defined somewhere else", location)
