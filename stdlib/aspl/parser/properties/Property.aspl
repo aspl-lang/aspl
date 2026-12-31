@@ -82,8 +82,8 @@ class Property {
             }
         }
         if(checkParents && Class:classes.containsKey(type.toString())){
-            foreach(Class:classes[type.toString()].parents as parent){
-                if(self:exists(parent, name)){
+            foreach(Class:classes[type.toString()].parents as parent_){
+                if(self:exists(parent_, name)){
                     return true
                 }
             }
@@ -105,9 +105,9 @@ class Property {
             }
         }
         if(Class:classes.containsKey(type.toString())){
-            foreach(Class:classes[type.toString()].parents as parent){
-                if(self:exists(parent, name)){
-                    return self:get(parent, name)
+            foreach(Class:classes[type.toString()].parents as parent_){
+                if(self:exists(parent_, name)){
+                    return self:get(parent_, name)
                 }
             }
         }
@@ -130,8 +130,8 @@ class Property {
         }
         if(Class:classes.containsKey(type.toString())){
             if(Class:classes[type.toString()].parents != null){ // TODO: This can (and will) fail when the parents are not loaded yet
-                foreach(Class:classes[type.toString()].parents as parent){
-                    foreach(self:getAllFor(parent) as p){
+                foreach(Class:classes[type.toString()].parents as parent_){
+                    foreach(self:getAllFor(parent_) as p){
                         if(!properties.containsKey(p.name)){
                             properties[p.name] = p
                         }
